@@ -21,7 +21,7 @@ Defines the mob category for Soul Binding recipes.
 
 Defines the bonus type for Sag Milling recipes.
 
-- access via: `EnderIOBonusType`
+- access via: `EIOBonusType` <!-- TODO: rename to EnderIOBonusType in next version -->
 - possible values:
   - `EIOBonusType.NONE`
   - `EIOBonusType.CHANCE_ONLY`

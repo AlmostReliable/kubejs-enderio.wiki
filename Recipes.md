@@ -89,7 +89,7 @@ Although the modifiers are passed as floats, they are internally converted to pe
     - integer value
     - can be passed to the function directly or chained with `.durability(int)`
 
-### Modifier value examples:
+### Modifier value examples
 - 1.0 = 100% = no change
 - 0.5 = 50% = half the amount
 - 2.0 = 200% = double the amount
