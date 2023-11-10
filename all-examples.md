@@ -9,7 +9,7 @@ ServerEvents.recipes(e => {
         alloy_smelting,
         enchanting,
         painting,
-        sagmilling,
+        sag_milling,
         slicing,
         soul_binding,
         tank,
@@ -50,10 +50,10 @@ ServerEvents.recipes(e => {
     painting("stick", "apple");
     painting("potato", Ingredient.of("#forge:glass"));
 
-    // sagmilling(outputitem output, ingredient input, [o] energy, [o] bonus type)
-    e.remove({ type: "enderio:sagmilling" });
-    sagmilling(["potato", "carrot"], "apple");
-    sagmilling(
+    // sag_milling(outputitem output, ingredient input, [o] energy, [o] bonus type)
+    e.remove({ type: "enderio:sag_milling" });
+    sag_milling(["potato", "carrot"], "apple");
+    sag_milling(
         [Ingredient.of("#forge:glass", 3), Item.of("stone", 15).withChance(0.5), "3x iron_ingot"],
         "#forge:ingots",
         10000,
