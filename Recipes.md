@@ -11,7 +11,7 @@ Fire Crafting allows you to light a specific block on fire. After a bit of time,
     - required
     - array of blocks and/or block tags
     - needs to be passed to the function directly
-  - `lootTable` <!-- TODO: edit in next EnderIO version -->
+  - `loot_table`
     - required
     - single string in the format of a ResourceLocation
     - needs to be passed to the function directly
@@ -26,33 +26,33 @@ Fire Crafting allows you to light a specific block on fire. After a bit of time,
 ```js
 ServerEvents.recipes(event => {
 
-    // remove all fire crafting recipes
-    event.remove({ type: "enderio:fire_crafting" });
+  // removes all fire crafting recipes
+  event.remove({ type: "enderio:fire_crafting" });
 
-    // spawn items from the simple_dungeon loot table when igniting dirt or any kind of glass
-    // this example uses a block tag
-    // limited to the overworld by default
-    event.recipes.enderio.fire_crafting(
-        ["minecraft:dirt", "#forge:glass"],
-        "minecraft:chests/simple_dungeon"
-    );
+  // spawn items from the simple_dungeon loot table when igniting dirt or any kind of glass
+  // this example uses a block tag
+  // limited to the overworld by default
+  event.recipes.enderio.fire_crafting(
+      ["minecraft:dirt", "#forge:glass"],
+      "minecraft:chests/simple_dungeon"
+  );
 
-    // spawn items from the simple_dungeon loot table when igniting obsidian
-    // limited to the overworld and the nether
-    event.recipes.enderio.fire_crafting(
-        ["minecraft:obsidian"],
-        "minecraft:chests/simple_dungeon",
-        ["minecraft:overworld", "minecraft:the_nether"]
-    );
+  // spawn items from the simple_dungeon loot table when igniting obsidian
+  // limited to the overworld and the nether
+  event.recipes.enderio.fire_crafting(
+      ["minecraft:obsidian"],
+      "minecraft:chests/simple_dungeon",
+      ["minecraft:overworld", "minecraft:the_nether"]
+  );
 
-    // spawn items from the simple_dungeon loot table when igniting white wool
-    // this example uses KubeJS' block wrapper
-    // limited to the overworld and the end
-    // this example uses the dimension chaining function
-    event.recipes.enderio.fire_crafting(
-        [Block.id("minecraft:white_wool")],
-        "minecraft:chests/simple_dungeon"
-    ).dimensions(["minecraft:overworld", "minecraft:end",]);
+  // spawn items from the simple_dungeon loot table when igniting white wool
+  // this example uses KubeJS' block wrapper
+  // limited to the overworld and the end
+  // this example uses the dimension chaining function
+  event.recipes.enderio.fire_crafting(
+      [Block.id("minecraft:white_wool")],
+      "minecraft:chests/simple_dungeon"
+  ).dimensions(["minecraft:overworld", "minecraft:end",]);
 });
 ```
 
@@ -90,6 +90,7 @@ Although the modifiers are passed as floats, they are internally converted to pe
     - can be passed to the function directly or chained with `.durability(int)`
 
 ### Modifier value examples
+
 - 1.0 = 100% = no change
 - 0.5 = 50% = half the amount
 - 2.0 = 200% = double the amount
@@ -99,27 +100,27 @@ Although the modifiers are passed as floats, they are internally converted to pe
 ```js
 ServerEvents.recipes(event => {
 
-    // remove all grinding ball recipes
-    event.remove({ type: "enderio:grinding_ball" });
+  // removes all grinding ball recipes
+  event.remove({ type: "enderio:grinding_ball" });
 
-    // adds a stick as grinding ball
-    // uses default values for all modifiers
-    // has a durability of 10
-    event.recipes.enderio.grinding_ball("stick");
+  // adds a stick as grinding ball
+  // uses default values for all modifiers
+  // has a durability of 10
+  event.recipes.enderio.grinding_ball("stick");
 
-    // adds a potato as grinding ball
-    // default output doubling chance
-    // bonus multiplier of 2
-    // power use multiplier of 2
-    event.recipes.enderio.grinding_ball("potato", 1, 2, 2, 100);
+  // adds a potato as grinding ball
+  // default output doubling chance
+  // bonus multiplier of 2
+  // power use multiplier of 2
+  event.recipes.enderio.grinding_ball("potato", 1, 2, 2, 100);
 
-    // adds a stone as grinding ball
-    // uses chaining functions for all modifiers
-    event.recipes.enderio.grinding_ball("stone")
-      .doublingChance(3)
-      .bonusMultiplier(2)
-      .powerUse(2)
-      .durability(100);
+  // adds a stone as grinding ball
+  // uses chaining functions for all modifiers
+  event.recipes.enderio.grinding_ball("stone")
+    .doublingChance(3)
+    .bonusMultiplier(2)
+    .powerUse(2)
+    .durability(100);
 });
 ```
 
