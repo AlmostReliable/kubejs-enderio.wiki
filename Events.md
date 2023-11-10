@@ -41,7 +41,7 @@ The texture file needs to be placed inside the following directory:<br>
 `kubejs/assets/enderio/textures/block/conduit`
 
 It needs to have the same name as the `id` parameter you used when registering the custom conduit. Make sure it's a valid `.png` file.<br>
-This should be a modified version of the original energy conduit texture. You can download a template PSD file [here](/files/conduit.psd).
+This should be a modified version of the original energy conduit texture. You can download a template PSD file [here](files/conduit.psd).
 
 ### Notes
 
@@ -65,13 +65,13 @@ EnderIOEvents.conduits(event => {
 });
 ```
 Texture:<br>
-![](/images/texture.png)
+![](images/texture.png)
 
 Creative Tab:<br>
-![](/images/creative_tab.png)
+![](images/creative_tab.png)
 
 Connection:<br>
-![](/images/connection.png)
+![](images/connection.png)
 
 GUI:<br>
-![](/images/gui.png)
+![](images/gui.png)
