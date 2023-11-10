@@ -21,16 +21,16 @@ Defines the mob category for Soul Binding recipes.
 
 Defines the bonus type for Sag Milling recipes.
 
-- access via: `EIOBonusType` <!-- TODO: rename to EnderIOBonusType in next version -->
+- access via: `EnderIOBonusType`
 - possible values:
-  - `EIOBonusType.NONE`
-  - `EIOBonusType.CHANCE_ONLY`
-  - `EIOBonusType.MULTIPLY_OUTPUT`
+  - `EnderIOBonusType.NONE`
+  - `EnderIOBonusType.CHANCE_ONLY`
+  - `EnderIOBonusType.MULTIPLY_OUTPUT`
 
 ## Recipes
 
 Holds utility functions for EnderIO specific recipes.<br>
-**WARNING:** If you want to use an ingredient recipe filter, you have to use the binding within the recipes event.
+**NOTE:** If you want to use an ingredient recipe filter, you have to use the binding within the recipes event.
 
 - access via: `EnderIORecipes`
 - possible values:
