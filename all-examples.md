@@ -39,11 +39,11 @@ ServerEvents.recipes(e => {
     alloy_smelting(Item.of("stone", 15), [Ingredient.of("#forge:glass", 5), "5x #forge:ingots/iron"], 10000, 3);
     alloy_smelting("oak_planks", ["3x dirt"]).energy(500).experience(0.5).id("kubejs:alloy_smelter/something");
 
-    // enchanting(enchantment, ingredient input, [o] amount for ingredient, [o] level cost multiplier)
+    // enchanting(enchantment, counted ingredient input, [o] level cost multiplier)
     e.remove({ type: "enderio:enchanting" });
     enchanting("minecraft:sharpness", "granite");
-    enchanting("minecraft:thorns", "5x diorite", 3, 3);
-    enchanting("minecraft:protection", "#forge:glass").amount(2).costMultiplier(2);
+    enchanting("minecraft:thorns", "5x diorite", 3);
+    enchanting("minecraft:protection", Ingredient.of("#forge:glass", 2).costMultiplier(2);
 
     // painting(output item, ingredient input)
     e.remove({ type: "enderio:painting" });
