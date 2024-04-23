@@ -57,9 +57,9 @@ ServerEvents.recipes(e => {
         [Ingredient.of("#forge:glass", 3), Item.of("stone", 15).withChance(0.5), "3x iron_ingot"],
         "#forge:ingots",
         10000,
-        EIOBonusType.NONE
+        EnderIOBonusType.NONE
     );
-    sagmilling(["stick"], "white_wool").energy(500).bonus(EIOBonusType.CHANCE_ONLY);
+    sagmilling(["stick"], "white_wool").energy(500).bonus(EnderIOBonusType.CHANCE_ONLY);
 
     // slicing(itemstack output, ingredient input, [o] energy)
     e.remove({ type: "enderio:slicing" });
