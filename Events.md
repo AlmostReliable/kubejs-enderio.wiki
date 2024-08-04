@@ -35,13 +35,22 @@ EnderIOEvents.conduits(event => {
 
 ### Texture
 
-After registering the custom energy conduit inside the event, the language file as well as the model file will be automatically generated. The only thing you have to provide is a texture for your custom conduit. It will also be used for the icon inside the conduit configuration GUI.
+After registering the custom energy conduit inside the event, the language file as well as the model file will be automatically generated. The only thing you have to provide is a texture for your custom conduit.
 
 The texture file needs to be placed inside the following directory:<br>
 `kubejs/assets/enderio/textures/block/conduit`
 
 It needs to have the same name as the `id` parameter you used when registering the custom conduit. Make sure it's a valid `.png` file.<br>
 This should be a modified version of the original energy conduit texture. You can download a template PSD file [here](files/conduit.psd).
+
+#### Conduit Icon
+
+For versions below v1.20.1-0.5.0:<br>
+The conduit texture will be used for the icon inside the conduit configuration GUI automatically.
+
+For versions above v1.20.1-0.5.0:<br>
+You need to place a custom conduit icon texture in the following directory with the same id:<br>
+`kubejs/assets/enderio/textures/conduit_icon`
 
 ### Notes
 
