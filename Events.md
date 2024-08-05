@@ -49,8 +49,10 @@ For versions below v1.20.1-0.5.0:<br>
 The conduit texture will be used for the icon inside the conduit configuration GUI automatically.
 
 For versions above v1.20.1-0.5.0:<br>
-You need to place a custom conduit icon texture in the following directory with the same id:<br>
+You need to place a custom conduit icon texture in the following directory:<br>
 `kubejs/assets/enderio/textures/conduit_icon`
+
+The texture should have the name as your conduit id. Make sure to crop the texture accordingly so it only consists of the actual icon.
 
 ### Notes
 
