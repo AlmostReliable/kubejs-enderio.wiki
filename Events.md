@@ -19,7 +19,7 @@ Keep in mind that startup events have to be located inside the `kubejs/startup_s
   - required
   - single string
   - used as the name for the custom energy conduit item
-  - this will be written to the dynamic english lang file by provided by KubeJS
+  - this will be written to the dynamic English lang file provided by KubeJS
 - `transferRate`
   - required
   - integer value
@@ -52,13 +52,13 @@ For versions above v1.20.1-0.5.0:<br>
 You need to place a custom conduit icon texture in the following directory:<br>
 `kubejs/assets/enderio/textures/conduit_icon`
 
-The texture should have the name as your conduit id. Make sure to crop the texture accordingly so it only consists of the actual icon.
+The texture should have the same name as your conduit id. Make sure to crop the texture accordingly so it only consists of the actual icon.
 
 ### Notes
 
 Because this mod uses a custom energy conduit type, there are some things you have to keep in mind.
 
-The default conduit by EnderIO has unlimited transfer rate or rather `Integer.MAX_VALUE` because the energy system is integer-based. If you add your own conduits, keep in mind that the default conduit will always be better except when you add your own conduit with the same transfer rate. You could work around this by removing the default conduit from EnderIO by disabling its recipe.
+The default conduit by EnderIO has an unlimited transfer rate or rather `Integer.MAX_VALUE` because the energy system is integer-based. If you add your conduits, keep in mind that the default conduit will always be better except when you add your conduit with the same transfer rate. You could work around this by removing the default conduit from EnderIO by disabling its recipe.
 
 Custom conduits can't be placed within the same block as the default energy conduits to prevent two energy lines within the same conduit bundle. Also, custom conduits can't replace default energy conduits but it works the other way around meaning you can upgrade custom conduits with the default one.
 
