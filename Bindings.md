@@ -29,6 +29,9 @@ Defines the bonus type for Sag Milling recipes.
 
 ## Recipes
 
+> [!CAUTION]
+> This binding has been removed in version v0.6.0 for EnderIO 6.2.0-beta and above.
+
 Holds utility functions for EnderIO specific recipes.<br>
 **NOTE:** If you want to use an ingredient recipe filter, you have to use the binding within the recipes event.
 

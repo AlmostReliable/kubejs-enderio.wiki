@@ -1,8 +1,11 @@
+> [!CAUTION]
+> This recipe overview is only for version v0.6.0 for EnderIO 6.2.0-beta and above.
+
 # Basic Recipes
 
 ## Fire Crafting
 
-Fire Crafting allows you to light a specific block on fire. After a bit of time, the fire will go out and the block will spawn items from
+Fire Crafting allows you to light a specific block on fire. After a bit of time, the fire will extinguish and the block will spawn items from
 the specified loot table.<br>
 To avoid loot explosions when using a loot table with a lot of items, you can also limit the item amount.
 
@@ -17,7 +20,7 @@ To avoid loot explosions when using a loot table with a lot of items, you can al
     - a single string in the format of a `ResourceLocation`
     - needs to be passed to the function directly
   - `max_item_drops`
-    - optional, default value: `1`
+    - optional, default value: `1000`
     - an integer value
     - can be passed to the function directly or chained with `.maxItemDrops(int)`
   - `dimensions`
@@ -33,16 +36,16 @@ ServerEvents.recipes(event => {
   // removes all fire crafting recipes
   event.remove({ type: "enderio:fire_crafting" });
 
-  // spawn items from the simple_dungeon loot table when igniting dirt or any kind of glass
-  // this example uses a block tag
-  // this craft will result in a loot explosion because the amount is not limited and the table is very large
+  // spawns items from the simple_dungeon loot table when igniting dirt or any kind of glass
+  // uses a block tag
+  // results in a loot explosion because the amount defaults to 1000 and the table is very large
   // limited to the overworld by default
   event.recipes.enderio.fire_crafting(
       ["minecraft:dirt", "#forge:glass"],
       "minecraft:chests/simple_dungeon"
   );
 
-  // spawn items from the simple_dungeon loot table when igniting obsidian
+  // spawns items from the simple_dungeon loot table when igniting obsidian
   // limited to 5 item drops
   // limited to the overworld and the nether
   event.recipes.enderio.fire_crafting(
@@ -52,7 +55,7 @@ ServerEvents.recipes(event => {
       ["minecraft:overworld", "minecraft:the_nether"]
   );
 
-  // spawn items from the simple_dungeon loot table when igniting white wool
+  // spawns items from the simple_dungeon loot table when igniting white wool
   // this example uses the KubeJS block wrapper
   // limited to 3 item drops
   // limited to the overworld and the end
@@ -67,7 +70,7 @@ ServerEvents.recipes(event => {
 ## Grinding Ball
 
 The Grinding Ball recipe type allows you to define custom grinding balls that are used in the Sag Mill to alter the recipe processing.<br>
-Although the modifiers are passed as floats, they are internally converted to percentages.
+The modifiers are passed as floats and internally converted to percentages.
 
 - access in recipes event via: `event.recipes.enderio.grinding_ball`
 - parameters:
@@ -90,7 +93,7 @@ Although the modifiers are passed as floats, they are internally converted to pe
     - defines the power use multiplier
     - optional, default value: `1`
     - a float value
-    - can be passed to the function directly or chained with `.powerUse(float)`
+    - can be passed to the function directly or chained with `.powerUseMultiplier(float)`
   - `durability`
     - defines the durability of the grinding ball
     - optional, default value: `10`
@@ -132,7 +135,7 @@ ServerEvents.recipes(event => {
   event.recipes.enderio.grinding_ball("stone")
     .doublingChance(3)
     .bonusMultiplier(2)
-    .powerUse(2)
+    .powerUseMultiplier(2)
     .durability(100);
 });
 ```
@@ -141,9 +144,20 @@ ServerEvents.recipes(event => {
 
 ## Alloy Smelting
 
-**NOTE:** The Alloy Smelter (not the primitive version) inherits all vanilla smelting recipes automatically. Removing them is not possible
-via the `remove` function by KubeJS inside the recipes event. Instead, use the
-[EnderIO recipes binding](https://github.com/AlmostReliable/kubejs-enderio/wiki/Bindings#recipes) this mod exposes.
+**NOTE:** The Alloy Smelter (not the primitive version) inherits all vanilla smelting recipes automatically. If you want to remove specific smelting
+recipes from the Alloy Smelter without removing them from other blocks like the Furnace, you should remove them by their recipe ID. Inherited recipes
+are always prefixed with `smelting/modid/`.
+
+```js
+ServerEvents.recipes(event => {
+  // remove a specific smelting recipe from the Alloy Smelter
+  event.remove({ id: 'enderio:smelting/minecraft/stone' });
+  // remove all smelting recipes from the Alloy Smelter using regular expressions
+  event.remove({ id: /enderio:smelting\/.*/ });
+  // remove all smelting recipes of a specific mod from the Alloy Smelter using regular expressions
+  event.remove({ id: /enderio:smelting\/thermal\/.*/ });
+});
+```
 
 - access in recipes event via: `event.recipes.enderio.alloy_smelting`
 - parameters:
@@ -163,6 +177,12 @@ via the `remove` function by KubeJS inside the recipes event. Instead, use the
     - optional, default value: `0`
     - a float value
     - can be passed to the function directly or chained with `.experience(float)`
+  - `is_smelting`
+    - optional, default value: `false`
+    - a boolean value
+    - can be passed to the function directly or chained with `.smelting()`
+    - this will always enable the smelting mode
+    - to see what the smelting mode does, check the section below the examples
 
 ### Examples
 
@@ -173,7 +193,7 @@ ServerEvents.recipes(event => {
   event.remove({ type: "enderio:alloy_smelting" });
 
   // adds a recipe that smelts a gold ingot into an iron ingot
-  // uses default values for energy and experience
+  // uses default values for energy, experience, and smelting mode
   event.recipes.enderio.alloy_smelting(Item.of("minecraft:iron_ingot"), Ingredient.of("minecraft:gold_ingot"));
 
   // adds a recipe that smelts an iron ingot and a gold ingot into 2 sticks
@@ -194,6 +214,21 @@ ServerEvents.recipes(event => {
       Item.of("minecraft:diamond"),
       [Ingredient.of("minecraft:carrot"), "minecraft:potato", "2x minecraft:apple"]
   ).energy(10000).experience(3);
+});
+```
+
+### Smelting Mode
+
+The smelting mode of an Alloy Smelter recipe defines if the recipe is inherited from the vanilla smelting recipe type. When a recipe's smelting mode
+is enabled, it will also have a custom recipe ID that is prefixed with `smelting/modid/`. This indicates inheritance from vanilla to EnderIO.
+
+When making custom Alloy Smelter recipes with KubeJS, you can use the smelting mode to tell EnderIO to copy the recipe to vanilla. The following example
+will copy an Alloy Smelter recipe to the vanilla recipe type so it can be used by blocks like the Furnace. It will use the same recipe ID with
+a `_inherited` suffix. In order to allow inheritance from KubeJS to vanilla, the recipes must have exactly one input and one output. Recipes with multiple
+inputs will be ignored.
+```js
+ServerEvents.recipes(event => {
+  event.recipes.enderio.alloy_smelting('minecraft:iron_ingot', 'minecraft:gold_ingot').smelting();
 });
 ```
 
@@ -246,8 +281,7 @@ ServerEvents.recipes(event => {
 - parameters:
   - `output`
     - required
-    - an instance of `Item` or `ItemWrapper`
-    - when using wrappers, only the item ID is used, no amount or NBT support
+    - an instance of `ItemStack` or `ItemWrapper`
     - needs to be passed to the function directly
   - `input`
     - required
@@ -278,7 +312,7 @@ ServerEvents.recipes(event => {
     - required
     - an array of `OutputItem`s
       - this is a special type by EnderIO
-      - it can either be an item or a tag
+      - it can either be an `ItemStack` or a tag
       - supports count, chance, and being optional
     - needs to be passed to the function directly
   - `input`
@@ -339,8 +373,7 @@ defines the pattern of the recipe.
 - parameters:
   - `output`
     - required
-    - an instance of `Item` or `ItemWrapper`
-    - when using wrappers, only the item ID is used, no amount or NBT support
+    - an instance of `ItemStack` or `ItemWrapper`
     - needs to be passed to the function directly
   - `inputs`
     - required
@@ -387,8 +420,7 @@ ServerEvents.recipes(event => {
 - parameters:
   - `output`
     - required
-    - an instance of `Item` or `ItemWrapper`
-    - when using wrappers, only the item ID is used, no amount or NBT support
+    - an instance of `ItemStack` or `ItemWrapper`
     - needs to be passed to the function directly
   - `input`
     - required
@@ -455,8 +487,7 @@ ServerEvents.recipes(event => {
 - parameters:
   - `output`
     - required
-    - an instance of `Item` or `ItemWrapper`
-    - when using wrappers, only the item ID is used, no amount or NBT support
+    - an instance of `ItemStack` or `ItemWrapper`
     - needs to be passed to the function directly
   - `input`
     - required
