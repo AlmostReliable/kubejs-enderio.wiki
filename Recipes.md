@@ -374,6 +374,7 @@ ServerEvents.recipes(event => {
       "3x #forge:ingots/iron",
       "apple"
   ]).energy(5000);
+});
 
 ```
 
