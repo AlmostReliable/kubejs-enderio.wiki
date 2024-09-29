@@ -1,5 +1,6 @@
 > [!CAUTION]
 > This recipe overview is only for version v0.5.0 and below.
+> For newer versions, check [this page](https://github.com/AlmostReliable/kubejs-enderio/wiki/Recipes060).
 
 # Basic Recipes
 

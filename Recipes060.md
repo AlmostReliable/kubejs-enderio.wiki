@@ -1,5 +1,6 @@
 > [!CAUTION]
 > This recipe overview is only for version v0.6.0 for EnderIO 6.2.0-beta and above.
+> For older versions, check [this page](https://github.com/AlmostReliable/kubejs-enderio/wiki/Recipes050).
 
 # Basic Recipes
 
