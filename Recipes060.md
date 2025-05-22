@@ -12,22 +12,30 @@ To avoid loot explosions when using a loot table with a lot of items, you can al
 
 - access in recipes event via: `event.recipes.enderio.fire_crafting`
 - parameters:
-  - `base_blocks`
-    - required
-    - an array of blocks and/or block tags
-    - needs to be passed to the function directly
   - `loot_table`
     - required
     - a single string in the format of a `ResourceLocation`
     - needs to be passed to the function directly
-  - `max_item_drops`
-    - optional, default value: `1000`
-    - an integer value
-    - can be passed to the function directly or chained with `.maxItemDrops(int)`
+  - `block_after_burning`
+    - optional
+    - a block that the ignited block will turn into after burning
+    - needs to be chained with `.blockAfterBurning(string)` or `.blockAfterBurning(BlockWrapper)`
+  - `base_blocks`
+    - optional
+    - one or more blocks that need to be ignited
+    - needs to be chained with `.block(string)` or `.block(BlockWrapper)`
+  - `base_tags`
+    - optional
+    - one or more block tags that need to be ignited
+    - needs to be chained with `.blockTag(string)`
   - `dimensions`
     - optional, default value: `"minecraft:overworld"`
     - an array of strings in the format of `ResourceLocation`s
-    - can be passed to the function directly or chained with `.dimension(string)` or `.dimensions(string[])`
+    - needs to be chained with `.dimensions(string[])`
+  - `max_item_drops`
+    - optional, default value: `1000`
+    - an integer value
+    - needs to be chained with `.maxItemDrops(int)` or `limitDrops(int)`
 
 ### Examples
 
@@ -37,34 +45,25 @@ ServerEvents.recipes(event => {
   // removes all fire crafting recipes
   event.remove({ type: "enderio:fire_crafting" });
 
-  // spawns items from the simple_dungeon loot table when igniting dirt or any kind of glass
-  // uses a block tag
-  // results in a loot explosion because the amount defaults to 1000 and the table is very large
-  // limited to the overworld by default
-  event.recipes.enderio.fire_crafting(
-      ["minecraft:dirt", "#forge:glass"],
-      "minecraft:chests/simple_dungeon"
-  );
+    // spawns items from the simple_dungeon loot table when igniting dirt or any kind of glass
+    // uses a block tag
+    // results in a loot explosion because the amount defaults to 1000 and the table is very large
+    // limited to the overworld by default
+    event.recipes.enderio
+        .fire_crafting("minecraft:chests/simple_dungeon")
+        .block("minecraft:dirt")
+        .blockTag("c:glass_blocks");
 
-  // spawns items from the simple_dungeon loot table when igniting obsidian
-  // limited to 5 item drops
-  // limited to the overworld and the nether
-  event.recipes.enderio.fire_crafting(
-      ["minecraft:obsidian"],
-      "minecraft:chests/simple_dungeon",
-      5,
-      ["minecraft:overworld", "minecraft:the_nether"]
-  );
-
-  // spawns items from the simple_dungeon loot table when igniting white wool
-  // this example uses the KubeJS block wrapper
-  // limited to 3 item drops
-  // limited to the overworld and the end
-  // uses chaining functions for the max item drops and dimensions
-  event.recipes.enderio
-      .fire_crafting([Block.id('minecraft:white_wool')], 'minecraft:chests/simple_dungeon')
-      .maxItemDrops(3)
-      .dimensions(['minecraft:overworld', 'minecraft:end']);
+    // spawns items from the simple_dungeon loot table when igniting obsidian
+    // limited to 5 item drops
+    // limited to the overworld and the nether
+    // block burns into cobblestone
+    event.recipes.enderio
+        .fire_crafting("minecraft:chests/simple_dungeon")
+        .block("minecraft:obsidian")
+        .blockAfterBurning("minecraft:cobblestone")
+        .maxItemDrops(5)
+        .dimensions(["minecraft:overworld", "minecraft:the_nether"]);
 });
 ```
 
