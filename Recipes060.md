@@ -8,7 +8,8 @@
 
 Fire Crafting allows you to light a specific block on fire. After a bit of time, the fire will extinguish and the block will spawn items from
 the specified loot table.<br>
-To avoid loot explosions when using a loot table with a lot of items, you can also limit the item amount.
+To avoid loot explosions when using a loot table with a lot of items, you can also limit the item amount.<br>
+The first block you define is used for display in recipe viewers.
 
 - access in recipes event via: `event.recipes.enderio.fire_crafting`
 - parameters:
@@ -45,25 +46,25 @@ ServerEvents.recipes(event => {
   // removes all fire crafting recipes
   event.remove({ type: "enderio:fire_crafting" });
 
-    // spawns items from the simple_dungeon loot table when igniting dirt or any kind of glass
-    // uses a block tag
-    // results in a loot explosion because the amount defaults to 1000 and the table is very large
-    // limited to the overworld by default
-    event.recipes.enderio
-        .fire_crafting("minecraft:chests/simple_dungeon")
-        .block("minecraft:dirt")
-        .blockTag("c:glass_blocks");
+  // spawns items from the simple_dungeon loot table when igniting dirt or any kind of glass
+  // uses a block tag
+  // results in a loot explosion because the amount defaults to 1000 and the table is very large
+  // limited to the overworld by default
+  event.recipes.enderio
+    .fire_crafting("minecraft:chests/simple_dungeon")
+    .block("minecraft:dirt")
+    .blockTag("c:glass_blocks");
 
-    // spawns items from the simple_dungeon loot table when igniting obsidian
-    // limited to 5 item drops
-    // limited to the overworld and the nether
-    // block burns into cobblestone
-    event.recipes.enderio
-        .fire_crafting("minecraft:chests/simple_dungeon")
-        .block("minecraft:obsidian")
-        .blockAfterBurning("minecraft:cobblestone")
-        .maxItemDrops(5)
-        .dimensions(["minecraft:overworld", "minecraft:the_nether"]);
+  // spawns items from the simple_dungeon loot table when igniting obsidian
+  // limited to 5 item drops
+  // limited to the overworld and the nether
+  // block burns into cobblestone
+  event.recipes.enderio
+    .fire_crafting("minecraft:chests/simple_dungeon")
+    .block("minecraft:obsidian")
+    .blockAfterBurning("minecraft:cobblestone")
+    .maxItemDrops(5)
+    .dimensions(["minecraft:overworld", "minecraft:the_nether"]);
 });
 ```
 
