@@ -1,4 +1,5 @@
 > [!CAUTION]
+> You are on the wiki for Minecraft version 1.20 of the mod. Please refer to [this page](https://docs.almostreliable.com/kubejs-enderio/) if you are on 1.21+.
 > This recipe overview is only for version v0.6.0 for EnderIO 6.2.0-beta and above.
 > For older versions, check [this page](https://github.com/AlmostReliable/kubejs-enderio/wiki/Recipes050).
 
